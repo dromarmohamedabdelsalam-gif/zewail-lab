@@ -1,0 +1,27 @@
+{
+  "collections": {
+    "providerRates": {
+      "create": { "by": "admins", "in": "owner-groups" },
+      "update": [
+        { "by": "admins", "fields": ["discountPercent", "note"] }
+      ],
+      "delete": [{ "by": "admins" }],
+      "bounds": { "discountPercent": { "min": 0, "max": 100 } },
+      "history": true
+    },
+    "orders": { "history": true },
+    "clinicBookings": { "history": true },
+    "consultations": { "history": true },
+    "referrals": { "history": true },
+    "reports": { "history": true },
+    "feedback": { "history": true },
+    "visits": { "history": true },
+    "settings": { "history": true },
+    "tests": { "history": true },
+    "packages": { "history": true },
+    "offers": { "history": true },
+    "slots": { "history": true },
+    "clinicSlots": { "history": true },
+    "clinicDays": { "history": true }
+  }
+}

@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   ZEWAIL LAB — PREMIUM MEDICAL EXPERIENCE
+   Deep Medical Navy · Emerald Teal · Soft Mint · Pearl White · Champagne Gold
+   ============================================================ */
+:root {
+  --color-bg: 245 248 247;         /* Pearl White */
+  --color-primary: 7 63 89;        /* Deep Medical Navy #073F59 */
+  --color-secondary: 8 127 115;    /* Emerald Teal #087F73 */
+
+  --zw-navy: #073f59;
+  --zw-navy-deep: #042a3b;
+  --zw-teal: #087f73;
+  --zw-mint: #b8dcd2;
+  --zw-pearl: #f5f8f7;
+  --zw-gold: #c5a66a;
+
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+html, body {
+  overscroll-behavior: none;
+}
+
+html {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar { display: none; }
+
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: rgb(var(--color-bg));
+  color: #12384a;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.75;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* العناوين: 600/700 فقط، بارتفاع سطر مضبوط، وكسر أسطر متوازن */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+p {
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+/* عائلة واحدة فقط — لا خط ثانٍ للأرقام أو اللاتيني.
+   داخل طبقة components حتى تستطيع أدوات Tailwind (font-semibold وغيره)
+   أن تتجاوز الوزن الافتراضي بدل أن يُفرض على كل عنوان. */
+@layer components {
+  .font-display {
+    font-family: inherit;
+    font-weight: 700;
+    line-height: 1.38;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+
+  .wordmark {
+    font-family: inherit;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+}
+
+/* كسر أسطر متوازن لأي نص قصير */
+.balance { text-wrap: balance; }
+.pretty  { text-wrap: pretty; }
+
+input, textarea, select, button {
+  font-family: inherit;
+}
+
+/* Latin numerals (0-9) — same family as the Arabic text, tabular so
+   prices, phone numbers and IDs stay aligned. Never a second typeface. */
+.num {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  letter-spacing: 0;
+}
+
+/* one lockup for the Latin brand wordmark, sized next to the Arabic name */
+
+/* ============================================================
+   Brand palette helpers (gold + mint live outside the theme vars)
+   ============================================================ */
+@layer utilities {
+  .text-gold  { color: var(--zw-gold); }
+  .bg-gold    { background-color: var(--zw-gold); }
+  .border-gold{ border-color: var(--zw-gold); }
+  .text-mint  { color: var(--zw-mint); }
+  .bg-mint    { background-color: var(--zw-mint); }
+  .border-mint{ border-color: var(--zw-mint); }
+  .text-navy  { color: var(--zw-navy); }
+  .bg-pearl  { background-color: var(--zw-pearl); }
+  .scrollbar-none { scrollbar-width: none; }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+}
+
+/* ============================================================
+   Surfaces — soft white cards, hairline borders, quiet shadows
+   ============================================================ */
+.card {
+  border-radius: 1.35rem;
+  background: #ffffff;
+  border: 1px solid rgba(7, 63, 89, .07);
+  box-shadow:
+    0 1px 2px rgba(7, 63, 89, .04),
+    0 18px 44px -32px rgba(7, 63, 89, .42);
+  transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.card-hover:hover {
+  border-color: rgba(8, 127, 115, .32);
+  box-shadow:
+    0 1px 2px rgba(7, 63, 89, .05),
+    0 26px 50px -30px rgba(7, 63, 89, .45);
+  transform: translateY(-2px);
+}
+
+.hairline { border: 1px solid rgba(7, 63, 89, .08); }
+
+/* gold hairline used sparingly as the premium signature */
+.rule-gold {
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--zw-gold), transparent);
+  opacity: .55;
+}
+
+.premium-navy {
+  background: linear-gradient(145deg, #0a566f 0%, #073f59 46%, #042a3b 100%);
+}
+
+/* navy panel that also carries the molecular texture (single class, no extra markup) */
+.hero-navy {
+  background-image:
+    radial-gradient(circle at 22% 26%, rgba(184, 220, 210, .16) 0 1.6px, transparent 2px),
+    radial-gradient(circle at 70% 74%, rgba(197, 166, 106, .18) 0 1.6px, transparent 2px),
+    linear-gradient(145deg, #0a566f 0%, #073f59 46%, #042a3b 100%);
+  background-size: 132px 132px, 176px 176px, 100% 100%;
+  background-position: 0 0, 46px 58px, 0 0;
+}
+
+.premium-teal {
+  background: linear-gradient(145deg, #0d9c8c 0%, #087f73 55%, #05685e 100%);
+}
+
+.premium-pearl {
+  background: linear-gradient(160deg, #ffffff 0%, #f5f8f7 55%, #eef4f2 100%);
+}
+
+/* زر الحجز الذهبي — لمسة فاخرة واحدة في الهيدر */
+.gold-cta {
+  background: linear-gradient(145deg, #e8d4a5 0%, #c5a66a 58%, #b3944f 100%);
+}
+
+/* شريط العبارة التسويقية داخل البانر */
+.gold-bar {
+  background: linear-gradient(100deg, rgba(232, 212, 165, .95), rgba(197, 166, 106, .55));
+}
+
+/* faint lab grid for dark surfaces */
+.lab-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .18) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* molecular / DNA field — abstract scientific texture, very low contrast */
+.molecule-field {
+  background-image:
+    radial-gradient(circle at 20% 28%, rgba(184, 220, 210, .20) 0 1.6px, transparent 2px),
+    radial-gradient(circle at 68% 72%, rgba(197, 166, 106, .22) 0 1.6px, transparent 2px),
+    radial-gradient(circle at 88% 24%, rgba(255, 255, 255, .14) 0 1.4px, transparent 1.8px);
+  background-size: 130px 130px, 170px 170px, 96px 96px;
+  background-position: 0 0, 40px 60px, 20px 30px;
+}
+
+/* gold sheen for the hero edge — one accent, not a gradient wash */
+.gold-edge {
+  position: relative;
+}
+.gold-edge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(197, 166, 106, .55), rgba(197, 166, 106, 0) 38%, rgba(184, 220, 210, .28) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* unified page title with the gold signature mark */
+.page-title {
+  position: relative;
+  padding-inline-start: .8rem;
+}
+.page-title::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: .22em;
+  bottom: .22em;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, var(--zw-gold), rgba(197, 166, 106, .35));
+}
+
+.nav-glass {
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+.side-gradient {
+  background: linear-gradient(to bottom, #ffffff 0%, #f7fbfa 100%);
+}
+
+/* ============================================================
+   Motion — one orchestrated entrance, restrained elsewhere
+   ============================================================ */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: riseIn .55s cubic-bezier(.22, 1, .36, 1) both; }
+.rise-1 { animation-delay: .06s; }
+.rise-2 { animation-delay: .12s; }
+.rise-3 { animation-delay: .18s; }
+.rise-4 { animation-delay: .26s; }
+
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.sheet-in { animation: sheetUp .3s cubic-bezier(.22, 1, .36, 1) both; }
+
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(8, 127, 115, .32); }
+  70%  { box-shadow: 0 0 0 14px rgba(8, 127, 115, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(8, 127, 115, 0); }
+}
+.pulse-ring { animation: pulseRing 2.8s ease-out infinite; }
+
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(4px, -8px, 0) rotate(3deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+.drift { animation: drift 14s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .sheet-in, .pulse-ring, .drift { animation: none; }
+}
