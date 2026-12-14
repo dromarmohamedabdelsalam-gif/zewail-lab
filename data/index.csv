@@ -1,0 +1,17 @@
+﻿collection,file,records,recycle_bin_file,recycle_bin_records
+clinicDays,data/clinicDays.json,1,,0
+clinicSlots,data/clinicSlots.json,29,,0
+notificationLog,data/notificationLog.json,7,,0
+offers,data/offers.json,1,,0
+orders,data/orders.json,4,,0
+packages,data/packages.json,7,,0
+providerRates,data/providerRates.json,2,,0
+providers,data/providers.json,2,,0
+referrals,data/referrals.json,2,,0
+reports,data/reports.json,1,,0
+settings,data/settings.json,1,,0
+slots,data/slots.json,4,,0
+tests,data/tests.json,90,,0
+visits,data/visits.json,2,,0
+waOutbox,data/waOutbox.json,1,,0
+waReplies,data/waReplies.json,10,,0

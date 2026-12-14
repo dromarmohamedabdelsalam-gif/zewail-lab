@@ -1,0 +1,6 @@
+﻿group_name,group_key,group_id,user_id,role,joined
+medical-referrals,key:medical-referrals,8c900814-d182-4c05-9ce8-f96c47cb3829,04aa855d-7026-4070-98a7-f6cb7397c716,owner,2026-11-27T20:37:17.244151+00:00
+Team,__team_roster,a10cf1a5-0a0f-4d2f-ae05-1dfddfb050d1,6797f133-c872-47e0-94bb-29833a2d7670,manager,2026-11-28T14:08:31.850165+00:00
+Team,__team_roster,a10cf1a5-0a0f-4d2f-ae05-1dfddfb050d1,4ff80e8d-9a4f-4f48-b287-a5d636a64c6a,collector,2026-11-24T11:55:24.393607+00:00
+Team,__team_roster,a10cf1a5-0a0f-4d2f-ae05-1dfddfb050d1,7a94ea89-ab3f-4be9-a77c-8ac38fddd87a,manager,2026-11-24T11:48:47.920275+00:00
+Team,__team_roster,a10cf1a5-0a0f-4d2f-ae05-1dfddfb050d1,04aa855d-7026-4070-98a7-f6cb7397c716,owner,2026-11-24T10:22:36.859868+00:00
